@@ -115,7 +115,7 @@ a{color:#F2EEE6;text-decoration:none}a:hover{color:#E6C3B6}
 <div>
 <p style="margin: 0; font-size: 15px; color: #E6C3B6"><a href="#enquire-page" data-click="nav.gcse" class="top-link">GCSE</a> &nbsp;/&nbsp; <a href="#enquire-page" data-click="nav.alevel" class="top-link">A Level</a> &nbsp;/&nbsp; <a href="#enquire-page" data-click="nav.ib" class="top-link">International Baccalaureate</a> &nbsp;·&nbsp; Online</p>
 <h1 style="margin: 28px 0 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(52px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.025em">Tuition for the<br>years that<br>decide the most.</h1>
-<p style="margin: 36px 0 0; max-width: 480px; font-size: 18px; line-height: 1.65; color: #EADDD6">Bespoke, private tuition, hosted by students from elite schools, now at elite universities. We are here to pave the way for high-reaching students, passing back the torch.</p>
+<p style="margin: 36px 0 0; max-width: 480px; font-size: 18px; line-height: 1.65; color: #EADDD6">One-to-one online tuition from tutors who came through independent schools themselves, and now want to help students in the same position they were once in.</p>
 </div>
 <form aria-label="Start an enquiry" style="border-top: 1px solid rgba(242,238,230,0.22); padding-top: 32px">
 <p style="margin: 0; font-family: 'Marcellus', serif; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.7">
@@ -599,11 +599,11 @@ class Site {
       { name: '[Tutor name]', bg: '[Former school] · [University, degree]', bio: '[One or two lines about this tutor and how they teach.]', subjects: ['Economics', 'History'], levels: ['GCSE', 'A Level', 'IB'] }
     ];
     this.navData = [
-      { level: 'GCSE', subjects: ['Maths', 'Further Maths', 'Physics', 'Chemistry', 'Biology', 'English', 'English Literature', 'History'] },
-      { level: 'A Level', subjects: ['Maths', 'Further Maths', 'Physics', 'Chemistry', 'Biology', 'English Literature', 'Economics', 'History'] },
-      { level: 'IB', subjects: ['Maths', 'Physics', 'Chemistry', 'Biology', 'English Literature', 'Economics', 'History', 'IB coursework'] }
+      { level: 'GCSE', subjects: ['English', 'Biology', 'Chemistry', 'Physics', 'Maths', 'History', 'Geography'] },
+      { level: 'A Level', subjects: ['Biology', 'Chemistry', 'Physics', 'Maths', 'Further Maths', 'Economics', 'History', 'Design & Technology'] },
+      { level: 'IB', subjects: ['Biology', 'Chemistry', 'English', 'Geography', 'Physics', 'Maths', 'Italian', 'Economics', 'Business Management', 'IB coursework'] }
     ];
-    this.subjectList = ['Maths', 'Further Maths', 'Physics', 'Chemistry', 'Biology', 'English', 'English Literature', 'Economics', 'History', 'IB coursework'];
+    this.subjectList = ['Maths', 'Further Maths', 'Physics', 'Chemistry', 'Biology', 'English', 'English Literature', 'History', 'Geography', 'Economics', 'Business Management', 'Design & Technology', 'Italian', 'SAT', 'IB coursework'];
     // hubs and subject stars, positions as fractions of the chart
     this.hubs = [
       { id: 'G', label: 'GCSE', lvl: 'GCSE', x: 0.24, y: 0.27 },
@@ -611,14 +611,35 @@ class Site {
       { id: 'I', label: 'IB Diploma', lvl: 'IB', x: 0.44, y: 0.77 }
     ];
     this.subs = [
-      { id: 'gm', subj: 'Maths', lvl: 'GCSE', hub: 'G', label: 'Maths', x: 0.10, y: 0.14 }, { id: 'gp', subj: 'Physics', lvl: 'GCSE', hub: 'G', label: 'Physics', x: 0.33, y: 0.11 },
-      { id: 'gc', subj: 'Chemistry', lvl: 'GCSE', hub: 'G', label: 'Chemistry', x: 0.16, y: 0.40 }, { id: 'ge', subj: 'English', lvl: 'GCSE', hub: 'G', label: 'English', x: 0.36, y: 0.42 },
-      { id: 'af', subj: 'Further Maths', lvl: 'A Level', hub: 'A', label: 'Further Maths', x: 0.62, y: 0.17 }, { id: 'ap', subj: 'Physics', lvl: 'A Level', hub: 'A', label: 'Physics', x: 0.88, y: 0.21 },
-      { id: 'ac', subj: 'Chemistry', lvl: 'A Level', hub: 'A', label: 'Chemistry', x: 0.83, y: 0.50 }, { id: 'al', subj: 'English Literature', lvl: 'A Level', hub: 'A', label: 'English Lit.', x: 0.64, y: 0.54 },
-      { id: 'im', subj: 'Maths', lvl: 'IB', hub: 'I', label: 'Maths AA HL', x: 0.22, y: 0.66 }, { id: 'ip', subj: 'Physics', lvl: 'IB', hub: 'I', label: 'Physics HL', x: 0.70, y: 0.70 },
-      { id: 'ic', subj: 'Chemistry', lvl: 'IB', hub: 'I', label: 'Chemistry SL', x: 0.26, y: 0.90 }, { id: 'it', subj: 'IB coursework', lvl: 'IB', hub: 'I', label: 'Coursework: IA, EE, TOK', x: 0.62, y: 0.92 }
+      { id: 'gm', subj: 'Maths', lvl: 'GCSE', hub: 'G', label: 'Maths', x: 0.08, y: 0.13 },
+      { id: 'ge', subj: 'English', lvl: 'GCSE', hub: 'G', label: 'English', x: 0.27, y: 0.07 },
+      { id: 'gp', subj: 'Physics', lvl: 'GCSE', hub: 'G', label: 'Physics', x: 0.42, y: 0.13 },
+      { id: 'gb', subj: 'Biology', lvl: 'GCSE', hub: 'G', label: 'Biology', x: 0.13, y: 0.31 },
+      { id: 'gc', subj: 'Chemistry', lvl: 'GCSE', hub: 'G', label: 'Chemistry', x: 0.15, y: 0.44 },
+      { id: 'gh', subj: 'History', lvl: 'GCSE', hub: 'G', label: 'History', x: 0.36, y: 0.41 },
+      { id: 'gg', subj: 'Geography', lvl: 'GCSE', hub: 'G', label: 'Geography', x: 0.44, y: 0.31 },
+      { id: 'am', subj: 'Maths', lvl: 'A Level', hub: 'A', label: 'Maths', x: 0.60, y: 0.10 },
+      { id: 'af', subj: 'Further Maths', lvl: 'A Level', hub: 'A', label: 'Further Maths', x: 0.76, y: 0.13 },
+      { id: 'ap', subj: 'Physics', lvl: 'A Level', hub: 'A', label: 'Physics', x: 0.88, y: 0.22 },
+      { id: 'ac', subj: 'Chemistry', lvl: 'A Level', hub: 'A', label: 'Chemistry', x: 0.89, y: 0.40 },
+      { id: 'ab', subj: 'Biology', lvl: 'A Level', hub: 'A', label: 'Biology', x: 0.84, y: 0.54 },
+      { id: 'ae', subj: 'Economics', lvl: 'A Level', hub: 'A', label: 'Economics', x: 0.70, y: 0.58 },
+      { id: 'ah', subj: 'History', lvl: 'A Level', hub: 'A', label: 'History', x: 0.60, y: 0.47 },
+      { id: 'ad', subj: 'Design & Technology', lvl: 'A Level', hub: 'A', label: 'DT', x: 0.57, y: 0.27 },
+      { id: 'im', subj: 'Maths', lvl: 'IB', hub: 'I', label: 'Maths', x: 0.20, y: 0.62 },
+      { id: 'ib', subj: 'Biology', lvl: 'IB', hub: 'I', label: 'Biology', x: 0.10, y: 0.75 },
+      { id: 'ic', subj: 'Chemistry', lvl: 'IB', hub: 'I', label: 'Chemistry', x: 0.17, y: 0.88 },
+      { id: 'ie', subj: 'English', lvl: 'IB', hub: 'I', label: 'English', x: 0.33, y: 0.96 },
+      { id: 'ii', subj: 'Italian', lvl: 'IB', hub: 'I', label: 'Italian', x: 0.35, y: 0.62 },
+      { id: 'ip', subj: 'Physics', lvl: 'IB', hub: 'I', label: 'Physics', x: 0.62, y: 0.63 },
+      { id: 'iu', subj: 'Business Management', lvl: 'IB', hub: 'I', label: 'Business Management', x: 0.72, y: 0.72 },
+      { id: 'in', subj: 'Economics', lvl: 'IB', hub: 'I', label: 'Economics', x: 0.82, y: 0.82 },
+      { id: 'ig', subj: 'Geography', lvl: 'IB', hub: 'I', label: 'Geography', x: 0.67, y: 0.88 },
+      { id: 'it', subj: 'IB coursework', lvl: 'IB', hub: 'I', label: 'Coursework: IA, EE, TOK', x: 0.55, y: 0.96 },
+      // SAT: a small free-floating star between the three qualifications (no hub)
+      { id: 'sat', subj: null, lvl: null, hub: null, label: 'SAT', x: 0.50, y: 0.52 }
     ];
-    this.cross = [['gm','af'],['gm','im'],['gp','ap'],['gp','ip'],['gc','ac'],['gc','ic'],['ge','al'],['ge','it']];
+    this.cross = [['gm','am'],['gp','ap'],['gc','ac'],['gb','ab'],['gh','ah'],['ge','ie'],['gg','ig'],['gc','ic'],['ae','in'],['sat','am'],['sat','ie']];
   }
   setState(patch, done) { Object.assign(this.state, patch); this.render(); if (done) done(); }
   componentDidMount() {
@@ -707,10 +728,11 @@ class Site {
     };
     const clamp = (v) => Math.max(0, Math.min(1, v));
     ctx.lineWidth = 0.8;
-    this.subs.forEach((s, i) => { const pr = clamp((e - 300 - i * 140) / 700); line(P[s.hub], P[s.id], pr, 0.35 + this.near(P[s.id]) * 0.5); });
+    const sg = 1680 / this.subs.length, cg = 1760 / this.cross.length; // same overall reveal timing as the original 12 stars / 8 links
+    this.subs.forEach((s, i) => { if (!s.hub) return; const pr = clamp((e - 300 - i * sg) / 700); line(P[s.hub], P[s.id], pr, 0.35 + this.near(P[s.id]) * 0.5); });
     ctx.setLineDash([2, 5]);
     this.cross.forEach((c, i) => {
-      const pr = clamp((e - 2200 - i * 220) / 1100);
+      const pr = clamp((e - 2200 - i * cg) / 1100);
       const p1 = P[c[0]], p2 = P[c[1]];
       line(p1, p2, pr, 0.22 + Math.max(this.near(p1), this.near(p2)) * 0.6);
       if (pr >= 1) {
@@ -735,7 +757,7 @@ class Site {
     this.subs.forEach((s, i) => {
       const p = P[s.id], hi = this.near(p);
       if (st.eLevel === s.lvl && (st.eSubjects || []).indexOf(s.subj) >= 0) { ctx.strokeStyle = 'rgba(242,238,230,0.9)'; ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, 6.283); ctx.stroke(); }
-      const al = star(p, 1.8, e - 300 - i * 140 - 500, hi);
+      const al = star(p, 1.8, e - 300 - i * sg - 500, hi);
       ctx.font = '400 12px "Hanken Grotesk", sans-serif';
       ctx.fillStyle = 'rgba(234,221,214,' + al * (0.6 + hi * 0.4) + ')';
       const left = s.x > 0.5; ctx.textAlign = left ? 'left' : 'right';
