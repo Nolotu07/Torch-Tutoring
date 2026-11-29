@@ -677,8 +677,9 @@ class Site {
     this.raf = requestAnimationFrame(this.tick);
     this.drawTitle(t);
     const cv = this.cv; if (!cv) return;
-    if (this.t0 === null) this.t0 = t;
-    const e = t - this.t0;
+    // the reveal (stars popping in, lines drawing) waits until the chart is scrolled into view
+    if (this.t0 === null) { const r = cv.getBoundingClientRect(); if (r.top < window.innerHeight * 0.75 && r.bottom > 0) this.t0 = t; }
+    const e = this.t0 === null ? -1e9 : t - this.t0;
     const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     const ctx = cv.getContext('2d');
