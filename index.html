@@ -58,6 +58,8 @@ a{color:#F2EEE6;text-decoration:none}a:hover{color:#E6C3B6}
 .dd.dd-off .dd-menu{display:none !important}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
 .dd-item{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 0;font-family:'Hanken Grotesk',sans-serif;font-size:15px;letter-spacing:0;text-transform:none;color:#4A1420;cursor:pointer;white-space:nowrap}
 .dd-item:hover{text-decoration:underline;text-underline-offset:4px}
+.dd-menu{width:max-content}
+#nav-cols{flex-wrap:wrap;max-width:calc(100vw - 32px);box-sizing:border-box}
 .field{width:100%;box-sizing:border-box;padding:14px 16px;background:#FFFDF9;border:1px solid rgba(28,17,20,0.25);color:#1C1114;font:inherit;font-size:16px}
 .field:focus{outline:2px solid #4A1420;outline-offset:2px}
 </style>
@@ -870,6 +872,26 @@ wrap.addEventListener('mouseleave', app.onLeave);
 wrap.addEventListener('click', app.onChartClick);
 app.render();
 app.componentDidMount();
+</script>
+<script>
+// keep nav dropdowns inside the window: nudge the menu left/right if it would spill off-screen
+(function () {
+  function fit(dd) {
+    var m = dd.querySelector('.dd-menu');
+    if (!m) return;
+    m.style.transform = '';
+    var r = m.getBoundingClientRect();
+    if (!r.width) return;
+    var pad = 16, w = document.documentElement.clientWidth, shift = 0;
+    if (r.right > w - pad) shift = (w - pad) - r.right;
+    if (r.left + shift < pad) shift = pad - r.left;
+    if (shift) m.style.transform = 'translateX(' + shift + 'px)';
+  }
+  document.querySelectorAll('.dd').forEach(function (dd) {
+    dd.addEventListener('mouseenter', function () { fit(dd); });
+    dd.addEventListener('focusin', function () { fit(dd); });
+  });
+})();
 </script>
 </body>
 </html>
