@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torch Tutoring — Online GCSE, A Level and IB tuition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Hanken+Grotesk:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#4A1420}
+html{scroll-behavior:smooth}
+.site-head:focus-within{transform:none !important;opacity:1 !important}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+em{font-style:normal}
+a{color:#F2EEE6;text-decoration:none}a:hover{color:#E6C3B6}
+.ul{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.row:hover .row-name{font-style:italic}
+.top-link{color:#E6C3B6;border-bottom:1px solid rgba(230,195,182,0.4);padding-bottom:2px}.top-link:hover{color:#F2EEE6;border-bottom-color:#F2EEE6}
+.pick{position:relative;display:inline-block}
+.pick-btn{background:transparent;border:none;border-bottom:1px solid #F2EEE6;color:#F2EEE6;font:inherit;padding:0 4px 2px;cursor:pointer}
+.pick-caret{font-size:0.5em;margin-left:8px;vertical-align:middle;color:#E6C3B6}
+.pick-list{position:absolute;top:calc(100% + 8px);left:0;z-index:30;min-width:100%;background:#350D16;border:1px solid rgba(242,238,230,0.25);box-shadow:0 20px 40px rgba(0,0,0,0.45);padding:8px 0;display:flex;flex-direction:column}
+.pick-list[hidden]{display:none}
+.pick-opt{display:block;text-align:left;white-space:nowrap;border:none;font-family:'Hanken Grotesk',sans-serif;font-size:16px;font-weight:300;padding:10px 22px;cursor:pointer}
+.pick-opt:hover{background:#5C1A29 !important}
+.title-btn{display:inline-flex;align-items:center;gap:18px;min-height:56px;padding:0 40px;border:1px solid rgba(247,243,236,0.7);color:#F7F3EC;font-family:'Marcellus',serif;font-size:15px;letter-spacing:0.2em;text-transform:uppercase;transition:background .3s,color .3s}
+.title-btn:hover{background:#F7F3EC;color:#4A1420}
+.title-rise{animation:titleRise 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes titleRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.title-rise{animation:none}}
+.chip{min-height:44px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer;border:1px solid}
+.subpage{background:#F2EEE6;color:#1C1114;min-height:900px}
+.subpage a{color:#4A1420}.subpage a:hover{color:#1C1114}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px}
+.e-title{margin:36px 0 0;font-family:'Marcellus',serif;font-weight:400;font-size:clamp(42px,5vw,72px);line-height:1.05;letter-spacing:-0.015em}
+.e-intro{margin:22px 0 0;max-width:620px;font-size:18px;line-height:1.7;color:#2E2326}
+.e-form{margin-top:44px;display:flex;flex-direction:column;gap:16px}
+.e-section{margin:20px 0 4px;font-family:'Marcellus',serif;font-size:24px;border-bottom:1px solid rgba(28,17,20,0.25);padding-bottom:10px}
+.e-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 24px}
+.e-label{display:flex;flex-direction:column;gap:8px;margin:6px 0 0;font-size:14.5px;color:#6A5A5E}
+.submit-btn{margin-top:12px;padding:18px 40px;min-height:56px;background:#4A1420;color:#F2EEE6;border:none;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.e-steps{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:22px;font-size:16px;line-height:1.65;color:#2E2326}
+.e-steps li{display:flex;gap:18px}.e-steps strong{color:#1C1114;font-weight:500}
+.e-num{flex:0 0 34px;height:34px;border:1px solid rgba(74,20,32,0.45);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Marcellus',serif;color:#1C1114}
+.mq{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none}
+.mq-track{display:flex;align-items:center;width:max-content;animation:mqMove 310s linear infinite}
+.mq-rev{animation-direction:reverse;animation-duration:380s}
+.mq-item{font-family:'Marcellus',serif;font-size:clamp(18px,1.9vw,26px);letter-spacing:0.16em;text-transform:uppercase;color:#F2EEE6;opacity:0.085;white-space:nowrap}
+.mq-sep{margin:0 1.1em;font-size:clamp(18px,1.9vw,26px);color:#F2EEE6;opacity:0.06}
+@keyframes mqMove{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.mq-track{animation:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.q-tile{transition:transform .35s ease,box-shadow .35s ease}.q-tile:hover{color:#F7F3EC;transform:translateY(-4px);box-shadow:0 18px 40px rgba(28,17,20,0.25)}
+.q-tile:hover .q-more{text-decoration:underline;text-underline-offset:5px}
+.next-arrow{position:absolute;z-index:2;left:50%;bottom:56px;transform:translateX(-50%);display:flex;padding:8px;opacity:0.7;transition:opacity .3s ease,transform .3s ease}
+.next-arrow:hover{opacity:1;transform:translate(-50%,4px)}
+.dd-menu{display:none}
+.dd.dd-off .dd-menu{display:none !important}.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+.dd-item{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 0;font-family:'Hanken Grotesk',sans-serif;font-size:15px;letter-spacing:0;text-transform:none;color:#4A1420;cursor:pointer;white-space:nowrap}
+.dd-item:hover{text-decoration:underline;text-underline-offset:4px}
+.field{width:100%;box-sizing:border-box;padding:14px 16px;background:#FFFDF9;border:1px solid rgba(28,17,20,0.25);color:#1C1114;font:inherit;font-size:16px}
+.field:focus{outline:2px solid #4A1420;outline-offset:2px}
+</style>
+<style>.title-page{min-height:100vh !important}[data-if][hidden],.pick-list[hidden]{display:none !important}</style>
+</head>
+<body>
+<div style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 300; color: #F2EEE6; background: #4A1420; min-height: 100vh">
+
+<!-- TITLE PAGE: full-screen welcome before the rest of the site -->
+<div data-if="isHome">
+<section class="title-page" aria-label="Welcome" style="position: relative; box-sizing: border-box; min-height: 760px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: #350D16; text-align: center; padding: 120px 32px">
+<a href="#top" data-click="nav.home" style="position: absolute; z-index: 2; top: 32px; left: 48px; font-family: 'Marcellus', serif; font-size: 24px; letter-spacing: 0.16em; text-transform: uppercase; color: #F7F3EC">Torch Tutoring</a>
+<canvas id="title-stars" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<p class="sr-only">Our tutors have studied at Oakham School, Sevenoaks School, Roedean School, Marymount London, Haileybury, Sherborne School, Robert College in Istanbul, St Christopher’s School in Bahrain, Les Roches, Imperial College London, LSE, King’s College London, UCL, Durham University, Newcastle University and University of Cambridge.</p>
+<div class="mq" aria-hidden="true" style="top: 22%"><div class="mq-track"><span class="mq-item">Oakham School</span><span class="mq-sep">·</span><span class="mq-item">Imperial College London</span><span class="mq-sep">·</span><span class="mq-item">Sevenoaks School</span><span class="mq-sep">·</span><span class="mq-item">LSE</span><span class="mq-sep">·</span><span class="mq-item">Robert College Istanbul</span><span class="mq-sep">·</span><span class="mq-item">King’s College London</span><span class="mq-sep">·</span><span class="mq-item">Roedean School</span><span class="mq-sep">·</span><span class="mq-item">UCL</span><span class="mq-sep">·</span><span class="mq-item">Marymount London</span><span class="mq-sep">·</span><span class="mq-item">Durham University</span><span class="mq-sep">·</span><span class="mq-item">St Christopher’s School Bahrain</span><span class="mq-sep">·</span><span class="mq-item">University of Cambridge</span><span class="mq-sep">·</span><span class="mq-item">Haileybury</span><span class="mq-sep">·</span><span class="mq-item">Newcastle University</span><span class="mq-sep">·</span><span class="mq-item">Sherborne School</span><span class="mq-sep">·</span><span class="mq-item">Les Roches</span><span class="mq-sep">·</span><span class="mq-item">Oakham School</span><span class="mq-sep">·</span><span class="mq-item">Imperial College London</span><span class="mq-sep">·</span><span class="mq-item">Sevenoaks School</span><span class="mq-sep">·</span><span class="mq-item">LSE</span><span class="mq-sep">·</span><span class="mq-item">Robert College Istanbul</span><span class="mq-sep">·</span><span class="mq-item">King’s College London</span><span class="mq-sep">·</span><span class="mq-item">Roedean School</span><span class="mq-sep">·</span><span class="mq-item">UCL</span><span class="mq-sep">·</span><span class="mq-item">Marymount London</span><span class="mq-sep">·</span><span class="mq-item">Durham University</span><span class="mq-sep">·</span><span class="mq-item">St Christopher’s School Bahrain</span><span class="mq-sep">·</span><span class="mq-item">University of Cambridge</span><span class="mq-sep">·</span><span class="mq-item">Haileybury</span><span class="mq-sep">·</span><span class="mq-item">Newcastle University</span><span class="mq-sep">·</span><span class="mq-item">Sherborne School</span><span class="mq-sep">·</span><span class="mq-item">Les Roches</span><span class="mq-sep">·</span></div></div>
+<div class="mq" aria-hidden="true" style="top: 74%"><div class="mq-track mq-rev"><span class="mq-item">Haileybury</span><span class="mq-sep">·</span><span class="mq-item">University of Cambridge</span><span class="mq-sep">·</span><span class="mq-item">St Christopher’s School Bahrain</span><span class="mq-sep">·</span><span class="mq-item">UCL</span><span class="mq-sep">·</span><span class="mq-item">Roedean School</span><span class="mq-sep">·</span><span class="mq-item">Les Roches</span><span class="mq-sep">·</span><span class="mq-item">Robert College Istanbul</span><span class="mq-sep">·</span><span class="mq-item">Newcastle University</span><span class="mq-sep">·</span><span class="mq-item">Sherborne School</span><span class="mq-sep">·</span><span class="mq-item">King’s College London</span><span class="mq-sep">·</span><span class="mq-item">Oakham School</span><span class="mq-sep">·</span><span class="mq-item">Durham University</span><span class="mq-sep">·</span><span class="mq-item">Sevenoaks School</span><span class="mq-sep">·</span><span class="mq-item">Imperial College London</span><span class="mq-sep">·</span><span class="mq-item">Marymount London</span><span class="mq-sep">·</span><span class="mq-item">LSE</span><span class="mq-sep">·</span><span class="mq-item">Haileybury</span><span class="mq-sep">·</span><span class="mq-item">University of Cambridge</span><span class="mq-sep">·</span><span class="mq-item">St Christopher’s School Bahrain</span><span class="mq-sep">·</span><span class="mq-item">UCL</span><span class="mq-sep">·</span><span class="mq-item">Roedean School</span><span class="mq-sep">·</span><span class="mq-item">Les Roches</span><span class="mq-sep">·</span><span class="mq-item">Robert College Istanbul</span><span class="mq-sep">·</span><span class="mq-item">Newcastle University</span><span class="mq-sep">·</span><span class="mq-item">Sherborne School</span><span class="mq-sep">·</span><span class="mq-item">King’s College London</span><span class="mq-sep">·</span><span class="mq-item">Oakham School</span><span class="mq-sep">·</span><span class="mq-item">Durham University</span><span class="mq-sep">·</span><span class="mq-item">Sevenoaks School</span><span class="mq-sep">·</span><span class="mq-item">Imperial College London</span><span class="mq-sep">·</span><span class="mq-item">Marymount London</span><span class="mq-sep">·</span><span class="mq-item">LSE</span><span class="mq-sep">·</span></div></div>
+<div style="position: relative; z-index: 1">
+<h1 class="title-rise" style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(58px, 8.4vw, 136px); line-height: 1.02; letter-spacing: -0.02em; color: #F7F3EC">Welcome to<br>Torch Tutoring</h1>
+<div class="title-rise" style="margin-top: 64px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; animation-delay: 0.35s">
+<a href="#enquire-page" data-click="nav.registerTutor" class="title-btn">Register as a tutor <span aria-hidden="true">&#8594;</span></a>
+<a href="#enquire-page" data-click="nav.enquire" class="title-btn">Enquire <span aria-hidden="true">&#8594;</span></a>
+</div>
+</div>
+<a href="#top" data-click="nextSlide" class="title-scroll" style="position: absolute; z-index: 1; bottom: 64px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E6C3B6">Scroll<svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="#E6C3B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 V27"></path><path d="M3 19 L11 27 L19 19"></path></svg></a>
+</section>
+</div>
+
+<header class="site-head" style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: #4A1420; border-bottom: 1px solid rgba(242,238,230,0.16); transform: translateY(-100%); opacity: 0; transition: transform 0.45s ease, opacity 0.6s ease">
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px 48px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 20px">
+<a href="#top" data-click="nav.home" style="font-family: 'Marcellus', serif; font-size: 24px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase">Torch Tutoring</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 34px; font-family: 'Marcellus', serif; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase"><a href="#founders" data-click="nav.founders">Founders</a><a href="#what-we-cover" data-click="nav.cover">What we cover</a><div class="dd" style="position: relative"><a href="#enquire-page" data-click="nav.enquire" aria-haspopup="true">Subjects <span aria-hidden="true" style="font-size: 11px">▾</span></a>
+<div class="dd-menu" style="position: absolute; top: 100%; left: -28px; padding-top: 16px">
+<div style="background: #F2EEE6; color: #4A1420; padding: 28px 32px; display: flex; gap: 40px; box-shadow: 0 24px 48px rgba(0,0,0,0.35)" id="nav-cols">
+
+</div>
+</div>
+</div><a href="#tutors-page" data-click="nav.ourTutors">Our tutors</a><div class="dd" style="position: relative"><a href="#enquire-page" data-click="nav.enquire" class="ul" aria-haspopup="true">Enquire <span aria-hidden="true" style="font-size: 11px">▾</span></a>
+<div class="dd-menu" style="position: absolute; top: 100%; right: -28px; padding-top: 16px">
+<div style="background: #F2EEE6; color: #4A1420; padding: 18px 32px; min-width: 210px; box-shadow: 0 24px 48px rgba(0,0,0,0.35)">
+<a href="#enquire-page" data-click="nav.gcse" class="dd-item">GCSE tuition</a>
+<a href="#enquire-page" data-click="nav.alevel" class="dd-item">A Level tuition</a>
+<a href="#enquire-page" data-click="nav.ib" class="dd-item">IB tuition</a>
+<a href="#enquire-page" data-click="nav.registerTutor" class="dd-item" style="margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(74,20,32,0.2); color: #7A5459">Register as a tutor</a>
+</div>
+</div>
+</div></nav>
+</div>
+</header>
+
+<div data-if="isHome">
+<!-- HERO: asymmetric, headline left, star chart right -->
+<section id="top" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 140px 48px 96px; scroll-margin-top: 0; display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
+<a href="#" data-click="nextSlide" class="next-arrow" aria-label="Next section" style="color: #E6C3B6"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 V27"></path><path d="M3 19 L11 27 L19 19"></path></svg></a>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 56px">
+<div>
+<p style="margin: 0; font-size: 15px; color: #E6C3B6"><a href="#enquire-page" data-click="nav.gcse" class="top-link">GCSE</a> &nbsp;/&nbsp; <a href="#enquire-page" data-click="nav.alevel" class="top-link">A Level</a> &nbsp;/&nbsp; <a href="#enquire-page" data-click="nav.ib" class="top-link">International Baccalaureate</a> &nbsp;·&nbsp; Online</p>
+<h1 style="margin: 28px 0 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(52px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.025em">Tuition for the<br>years that<br>decide the most.</h1>
+<p style="margin: 36px 0 0; max-width: 480px; font-size: 18px; line-height: 1.65; color: #EADDD6">One-to-one online tuition from tutors who came through independent schools themselves, and now want to help students in the same position they were once in.</p>
+</div>
+<form aria-label="Start an enquiry" style="border-top: 1px solid rgba(242,238,230,0.22); padding-top: 32px">
+<p style="margin: 0; font-family: 'Marcellus', serif; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.7">
+I’m looking for an online <span class="pick" id="pick-level"><button type="button" class="pick-btn" aria-label="Qualification" aria-haspopup="listbox" aria-expanded="false"><span class="pick-val"></span><span aria-hidden="true" class="pick-caret">▾</span></button><span role="listbox" aria-label="Qualification" class="pick-list" hidden></span></span> tutor in <span class="pick" id="pick-subject"><button type="button" class="pick-btn" aria-label="Subject" aria-haspopup="listbox" aria-expanded="false"><span class="pick-val"></span><span aria-hidden="true" class="pick-caret">▾</span></button><span role="listbox" aria-label="Subject" class="pick-list" hidden></span></span>.</p>
+<button type="button" style="margin-top: 28px; padding: 16px 30px; min-height: 52px; background: #F2EEE6; color: #4A1420; border: none; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer" data-click="searchTutors">Start your enquiry →</button>
+</form>
+</div>
+<figure style="flex: 1 1 400px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div id="chart-wrap" style="background-image: url(data:image/jpeg;base64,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); background-size: cover; background-position: center; position: relative; flex: 1 1 auto; min-height: 560px; background-color: #350D16; border: 1px solid rgba(242,238,230,0.16)">
+<canvas id="chart" role="img" aria-label="A star chart linking GCSE, A Level and IB subjects" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+<figcaption style="text-align: center; font-size: 16px; color: #C9A39A">Click a subject to start an enquiry</figcaption>
+</figure>
+</section>
+
+<!-- MEET THE FOUNDERS -->
+<section id="founders" style="background: #F2EEE6; color: #1C1114; overflow: hidden">
+<div class="snap" style="max-width: 1360px; margin: 0 auto; padding: 150px 48px 0">
+<p style="margin: 0; font-size: 18px; color: #6A5A5E">Who we are</p>
+<h2 style="margin: 18px 0 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(40px, 4.8vw, 66px); line-height: 1.05; letter-spacing: -0.02em; color: #1C1114">Meet the founders</h2>
+</div>
+
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 48px 100px; position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 72px">
+<a href="#" data-click="nextSlide" class="next-arrow" aria-label="Next section" style="color: #6A5A5E"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 V27"></path><path d="M3 19 L11 27 L19 19"></path></svg></a>
+<div style="flex: 1 1 560px; min-width: 0; padding-top: 32px">
+<h3 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.1; color: #1C1114">Maximilian Stamenkovic</h3>
+<p style="margin: 12px 0 0; font-size: 15px; color: #6A5A5E">Co-founder · [Subject or background]</p>
+<p style="margin: 28px 0 0; max-width: 640px; font-size: 18px; line-height: 1.75; color: #2E2326">[Two or three sentences about this founder: where they studied, what they teach, and why they started Torch Tutoring. Keep it personal rather than a CV.]</p>
+<blockquote style="margin: 40px 0 0; padding: 4px 0 4px 36px; border-left: 5px solid #4A1420">
+<p style="margin: 0; font-family: 'Marcellus', serif; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.35; color: #1C1114">“[A short line in their own words about what good tutoring means to them.]”</p>
+<p style="margin: 18px 0 0; font-family: 'Marcellus', serif; font-size: 19px; color: #1C1114">Maximilian Stamenkovic, Co-founder</p>
+</blockquote>
+</div>
+<div style="flex: 0 1 420px; max-width: 420px; min-width: 280px; position: relative; padding: 32px 0 56px 0">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 28%; right: -200px; background: #E7D8CE"></div>
+<div role="img" aria-label="Photo of Maximilian Stamenkovic (placeholder)" style="position: relative; aspect-ratio: 4 / 5; background: #D6C1B6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #6A5A5E">
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#6A5A5E" stroke-width="1.2" aria-hidden="true"><circle cx="36" cy="26" r="13"></circle><path d="M12 66c2-14 12-22 24-22s22 8 24 22"></path></svg>
+<span style="font-size: 14px">[Maximilian’s headshot]</span>
+</div>
+</div>
+</div>
+
+<div class="snap" style="max-width: 1360px; margin: 0 auto; padding: 40px 48px 130px; position: relative; display: flex; flex-wrap: wrap-reverse; flex-direction: row; align-items: flex-end; gap: 72px">
+<a href="#" data-click="nextSlide" class="next-arrow" aria-label="Next section" style="color: #6A5A5E"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 V27"></path><path d="M3 19 L11 27 L19 19"></path></svg></a>
+<div style="flex: 0 1 420px; max-width: 420px; min-width: 280px; position: relative; padding: 32px 0 56px 0">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 28%; left: -200px; background: #E7D8CE"></div>
+<div role="img" aria-label="Photo of Nathan Olotu (placeholder)" style="position: relative; aspect-ratio: 4 / 5; background: #D6C1B6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #6A5A5E">
+<svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#6A5A5E" stroke-width="1.2" aria-hidden="true"><circle cx="36" cy="26" r="13"></circle><path d="M12 66c2-14 12-22 24-22s22 8 24 22"></path></svg>
+<span style="font-size: 14px">[Nathan’s headshot]</span>
+</div>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; padding-top: 32px">
+<h3 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.1; color: #1C1114">Nathan Olotu</h3>
+<p style="margin: 12px 0 0; font-size: 15px; color: #6A5A5E">Co-founder · [Subject or background]</p>
+<p style="margin: 28px 0 0; max-width: 640px; font-size: 18px; line-height: 1.75; color: #2E2326">[Two or three sentences about this founder: where they studied, what they teach, and why they started Torch Tutoring. Keep it personal rather than a CV.]</p>
+<blockquote style="margin: 40px 0 0; padding: 4px 0 4px 36px; border-left: 5px solid #4A1420">
+<p style="margin: 0; font-family: 'Marcellus', serif; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.35; color: #1C1114">“[A short line in their own words about what good tutoring means to them.]”</p>
+<p style="margin: 18px 0 0; font-family: 'Marcellus', serif; font-size: 19px; color: #1C1114">Nathan Olotu, Co-founder</p>
+</blockquote>
+</div>
+</div>
+</section>
+
+<!-- WHAT WE COVER: qualifications + progress reporting -->
+<section id="what-we-cover" style="position: relative; background: #E9E0D6; color: #1C1114">
+<a href="#" data-click="nextSlide" class="next-arrow" aria-label="Next section" style="color: #6A5A5E"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 V27"></path><path d="M3 19 L11 27 L19 19"></path></svg></a>
+<div style="max-width: 1360px; margin: 0 auto; padding: 120px 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+<div>
+<p style="margin: 0; font-size: 18px; color: #6A5A5E">What we cover</p>
+<h2 style="margin: 18px 0 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em">Three qualifications,<br><em>followed closely.</em></h2>
+</div>
+<p style="margin: 0; max-width: 420px; font-size: 17px; line-height: 1.7; color: #2E2326">We cover GCSE, A Level and the IB, and we don’t just teach them. You hear how your child is doing in every subject they take with us.</p>
+</div>
+<div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<a href="#tutors-page" data-click="nav.tutorsGcse" class="q-tile" aria-label="Meet our GCSE tutors" style="display: flex; flex-direction: column; background: #4A1420; color: #F7F3EC; padding: 40px 36px 36px">
+<h3 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: 36px">GCSE</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: #E6C3B6">Years 10–11</p>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: #EADDD6">IGCSE and GCSE across AQA, Edexcel, OCR and CAIE, focused on securing 8s and 9s and choosing the right sixth-form path.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.75; color: #E6C3B6; border-top: 1px solid rgba(242,238,230,0.2); padding-top: 16px; margin-top: 20px">Maths · Further Maths · Physics · Chemistry · Biology · English · English Literature · History</p>
+<span class="q-more" style="margin-top: auto; padding-top: 28px; font-size: 15px; color: #F7F3EC">Meet our GCSE tutors <span aria-hidden="true">→</span></span></a>
+<a href="#tutors-page" data-click="nav.tutorsAlevel" class="q-tile" aria-label="Meet our A Level tutors" style="display: flex; flex-direction: column; background: #33141B; color: #F7F3EC; padding: 40px 36px 36px">
+<h3 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: 36px">A Level</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: #E6C3B6">Years 12–13</p>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: #EADDD6">Subject specialists for the jump from GCSE, with focused revision before mocks and finals.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.75; color: #E6C3B6; border-top: 1px solid rgba(242,238,230,0.2); padding-top: 16px; margin-top: 20px">Maths · Further Maths · Physics · Chemistry · Biology · English Literature · Economics · History</p>
+<span class="q-more" style="margin-top: auto; padding-top: 28px; font-size: 15px; color: #F7F3EC">Meet our A Level tutors <span aria-hidden="true">→</span></span></a>
+<a href="#tutors-page" data-click="nav.tutorsIb" class="q-tile" aria-label="Meet our IB tutors" style="display: flex; flex-direction: column; background: #1C1114; color: #F7F3EC; padding: 40px 36px 36px">
+<h3 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: 36px">IB Diploma</h3>
+<p style="margin: 6px 0 0; font-size: 15px; color: #E6C3B6">Years 12–13</p>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: #EADDD6">HL and SL subjects, plus hands-on coursework support for Internal Assessments, the Extended Essay and Theory of Knowledge (ToK).</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.75; color: #E6C3B6; border-top: 1px solid rgba(242,238,230,0.2); padding-top: 16px; margin-top: 20px">Maths · Physics · Chemistry · Biology · English Literature · Economics · History · IA, EE &amp; TOK</p>
+<span class="q-more" style="margin-top: auto; padding-top: 28px; font-size: 15px; color: #F7F3EC">Meet our IB tutors <span aria-hidden="true">→</span></span></a>
+</div>
+<div style="position: relative; height: 170px"><a href="#" data-click="nextSlide" class="next-arrow" aria-label="Next section" style="color: #6A5A5E"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 V27"></path><path d="M3 19 L11 27 L19 19"></path></svg></a></div>
+<div class="snap" style="padding-top: 40px; display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1">You’ll always know<br><em>how it’s going.</em></h3>
+<p style="margin: 24px 0 0; max-width: 520px; font-size: 17px; line-height: 1.7; color: #2E2326">Lessons are only half of it. We keep you informed about progress in each subject, so nothing comes as a surprise at parents’ evening.</p>
+<div style="margin-top: 36px; border-top: 1px solid rgba(28,17,20,0.2)">
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(28,17,20,0.2); display: flex; flex-wrap: wrap; gap: 8px 32px">
+<h4 style="margin: 0; flex: 0 0 210px; font-family: 'Marcellus', serif; font-weight: 400; font-size: 23px">After every lesson</h4>
+<p style="margin: 0; flex: 1 1 240px; font-size: 16.5px; line-height: 1.65; color: #2E2326">A short note from the tutor: what was covered, how it went, and what to practise before next time.</p>
+</div>
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(28,17,20,0.2); display: flex; flex-wrap: wrap; gap: 8px 32px">
+<h4 style="margin: 0; flex: 0 0 210px; font-family: 'Marcellus', serif; font-weight: 400; font-size: 23px">Every [half term]</h4>
+<p style="margin: 0; flex: 1 1 240px; font-size: 16.5px; line-height: 1.65; color: #2E2326">A written report for each subject, measured against the specification and your child’s target grade. Sent by email, or talked through in a meeting if you’d prefer.</p>
+</div>
+<div style="padding: 24px 0; border-bottom: 1px solid rgba(28,17,20,0.2); display: flex; flex-wrap: wrap; gap: 8px 32px">
+<h4 style="margin: 0; flex: 0 0 210px; font-family: 'Marcellus', serif; font-weight: 400; font-size: 23px">Whenever you need</h4>
+<p style="margin: 0; flex: 1 1 240px; font-size: 16.5px; line-height: 1.65; color: #2E2326">A direct line to your consultant, who knows your child, their school and their subjects.</p>
+</div>
+</div>
+</div>
+<figure aria-label="Example of a subject progress report" style="flex: 1 1 420px; min-width: 0; margin: 0">
+<div style="background: #FBF9F5; color: #1C1114; border: 1px solid rgba(28,17,20,0.2); box-shadow: 0 24px 50px rgba(28,17,20,0.10); padding: 40px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid #4A1420; padding-bottom: 20px">
+<div>
+<p style="margin: 0; font-size: 13px; color: #6A5A5E">Progress report · [Half term]</p>
+<p style="margin: 8px 0 0; font-family: 'Marcellus', serif; font-size: 30px">IB Physics HL</p>
+</div>
+<p style="margin: 0; text-align: right; font-size: 14px; line-height: 1.5; color: #2E2326">[Student name]<br>Target grade: [7]</p>
+</div>
+<div style="font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(28,17,20,0.15)"><span>Mechanics</span><span style="color: #2F5D3A; font-weight: 500">Secure</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(28,17,20,0.15)"><span>Thermal physics</span><span style="color: #2F5D3A; font-weight: 500">Secure</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(28,17,20,0.15)"><span>Waves</span><span style="color: #8A5A12; font-weight: 500">Developing</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(28,17,20,0.15)"><span>Internal Assessment draft</span><span style="color: #8A5A12; font-weight: 500">In progress</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0"><span>Electricity &amp; magnetism</span><span style="color: #6A5A5E; font-weight: 500">Next up</span></div>
+</div>
+<p style="margin: 20px 0 0; padding-top: 20px; border-top: 1px solid rgba(28,17,20,0.15); font-family: 'Marcellus', serif; font-size: 18px; line-height: 1.5; color: #2E2326">“[Tutor’s comment on this half term: strengths, what to focus on, and the plan before mocks.]”</p>
+</div>
+<figcaption style="margin-top: 14px; text-align: center; font-size: 13px; color: #6A5A5E">A personalised report on the progress of your child.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- PARENTS / TUTORS: split halves -->
+<section style="position: relative; display: flex; flex-wrap: wrap">
+<div id="parents" style="flex: 1 1 480px; padding: 72px 6vw 64px; box-sizing: border-box; background: #F2EEE6; color: #1C1114">
+<p style="margin: 0; font-size: 15px; color: #6A5A5E">For parents</p>
+<h3 style="margin: 20px 0 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(32px, 3.2vw, 44px); line-height: 1.12; max-width: 520px">One conversation, then a tutor who fits.</h3>
+<p style="margin: 24px 0 0; max-width: 500px; font-size: 17px; line-height: 1.7; color: #2E2326">Tell us about your child and we do the rest. A consultant gets to know their school, subjects and targets, hand-picks the tutor from our team best suited to them, and keeps you updated on progress in every subject through to results day.</p>
+<div style="margin-top: 36px"><a href="#enquire-page" data-click="nav.enquire" style="display: inline-block; padding: 16px 32px; background: #4A1420; color: #F2EEE6; font-size: 15px; font-weight: 500">Start an enquiry →</a><a href="#tutors-page" data-click="nav.ourTutors" class="ul" style="margin-left: 28px; font-size: 16px; color: #1C1114">Meet our tutors</a></div>
+</div>
+<div id="tutors" style="flex: 1 1 480px; padding: 72px 6vw 64px; box-sizing: border-box; background: #5C1A29">
+<p style="margin: 0; font-size: 15px; color: #E6C3B6">For tutors</p>
+<h3 style="margin: 20px 0 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(32px, 3.2vw, 44px); line-height: 1.12; max-width: 520px">Teach the student <em>you once were.</em></h3>
+<p style="margin: 24px 0 0; max-width: 500px; font-size: 17px; line-height: 1.7; color: #EADDD6">Most of our tutors went to independent schools and know exactly what the pressure feels like. If you did well at GCSE, A Level or IB, pass it on: we bring you the students and handle the scheduling and invoicing. Teach from anywhere and set your own hours.</p>
+<div style="margin-top: 36px"><a href="#enquire-page" data-click="nav.registerTutor" style="display: inline-block; padding: 16px 32px; border: 1px solid #F2EEE6; color: #F2EEE6; font-size: 15px; font-weight: 500">Register as a tutor →</a></div>
+</div>
+</section>
+
+<!-- QUOTE -->
+<section class="no-snap" style="position: relative; background: #F2EEE6; color: #1C1114">
+<a href="#" data-click="nextSlide" class="next-arrow" aria-label="Next section" style="color: #6A5A5E"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 V27"></path><path d="M3 19 L11 27 L19 19"></path></svg></a>
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px 48px 140px; display: flex; flex-wrap: wrap; gap: 48px">
+<span aria-hidden="true" style="flex: 0 0 auto; font-family: 'Marcellus', serif; font-size: 160px; line-height: 0.7; color: #6A5A5E">“</span>
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0; max-width: 860px; font-family: 'Marcellus', serif; font-size: clamp(28px, 3vw, 42px); line-height: 1.3">[A parent’s words about the difference their child’s tutor made, one or two sentences.]</p>
+<p style="margin: 32px 0 0; font-size: 15px; color: #6A5A5E">[Parent name], [year group, school]</p>
+</div>
+</div>
+</section>
+
+<!-- ENQUIRE -->
+<section id="enquire" style="background: #350D16; border-top: 1px solid rgba(242,238,230,0.14)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 110px 48px; display: flex; flex-wrap: wrap; gap: 72px">
+<div style="flex: 1 1 360px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em">Make an<br><em>enquiry.</em></h2>
+<p style="margin: 28px 0 0; max-width: 380px; font-size: 17px; line-height: 1.7; color: #EADDD6">We reply within [RESPONSE TIME]. Everything you tell us stays between us.</p>
+<p style="margin: 40px 0 0; font-size: 16px; line-height: 1.9">[PHONE NUMBER]<br>[EMAIL ADDRESS]</p>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<p style="margin: 0; font-family: 'Marcellus', serif; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.4">Tell us about your child in a couple of minutes. We’ll take it from there.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#enquire-page" data-click="nav.enquire" style="padding: 18px 36px; background: #F2EEE6; color: #4A1420; font-size: 15px; font-weight: 500">Start your enquiry →</a>
+<a href="#enquire-page" data-click="nav.registerTutor" style="padding: 18px 36px; border: 1px solid rgba(242,238,230,0.6); color: #F2EEE6; font-size: 15px">Register as a tutor</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- OUR TUTORS: a showcase of the people a child could be matched with (parents don't choose) -->
+<div data-if="isTutorsPage">
+<div class="subpage"><main id="tutors-page" style="max-width: 1360px; margin: 0 auto; padding: 150px 48px 120px">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #6A5A5E"><a href="#top" data-click="nav.home" class="ul">Home</a> &nbsp;/&nbsp; Our tutors</nav>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px">
+<div style="flex: 1 1 560px; min-width: 0">
+<h1 class="e-title" style="margin-top: 0">Our tutors</h1>
+<p class="e-intro">Almost all of our tutors studied at independent schools themselves, so they know the pace, the pressure and the expectations. You don’t need to choose: we pick the right one for your child. Here are some of the people they could be learning with.</p>
+</div>
+<p aria-live="polite" style="margin: 0; font-family: 'Marcellus', serif; font-size: 22px; color: #6A5A5E"><span data-text="tutorsCount"></span></p>
+</div>
+<div data-chips="fLevelChips" role="group" aria-label="Show tutors by qualification" class="chip-row" style="margin-top: 48px"></div>
+<div data-chips="fSubjectChips" role="group" aria-label="Show tutors by subject" class="chip-row" style="margin-top: 12px"></div>
+<div data-list="tutorCards" style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px"><template><article style="border: 1px solid rgba(28,17,20,0.18); padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 18px; align-items: center">
+<div aria-hidden="true" style="flex: 0 0 auto; width: 72px; height: 72px; border-radius: 50%; background: #5C1A29; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 72 72" fill="none" stroke="#E6C3B6" stroke-width="2.5"><circle cx="36" cy="26" r="13"></circle><path d="M12 66c2-14 12-22 24-22s22 8 24 22"></path></svg></div>
+<div>
+<h2 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: 24px">{{t.name}}</h2>
+<p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #6A5A5E">{{t.bg}}</p>
+</div>
+</div>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.65; color: #2E2326">{{t.bio}}</p>
+<p style="margin: auto 0 0; padding-top: 12px; border-top: 1px solid rgba(28,17,20,0.14); font-size: 15px">{{t.subjectsText}}</p>
+<p style="margin: 0; font-size: 14px; color: #6A5A5E">{{t.levelsText}}</p>
+</article></template></div>
+<div data-if="noTutors"><p style="margin: 24px 0 0; font-size: 17px; color: #2E2326">No profiles listed here for that yet, but we likely have someone. <a href="#enquire-page" data-click="nav.enquire" class="ul">Ask us</a>.</p></div>
+<div style="margin-top: 96px; border-top: 1px solid rgba(28,17,20,0.2); padding-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<p style="margin: 0; max-width: 720px; font-family: 'Marcellus', serif; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.3">Your child’s tutor is chosen for them, not from a list.</p>
+<a href="#enquire-page" data-click="nav.enquire" style="padding: 18px 36px; background: #4A1420; color: #F2EEE6; font-size: 15px; font-weight: 500">Tell us about your child →</a>
+</div>
+</main></div>
+</div>
+
+<!-- ENQUIRY PAGE: one seamless form, pre-filled from the stars, menus or hero sentence -->
+<div data-if="isEnquire">
+<div class="subpage"><main id="enquire-page" style="max-width: 1360px; margin: 0 auto; padding: 150px 48px 120px">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #6A5A5E"><a href="#top" data-click="nav.home" class="ul">Home</a> &nbsp;/&nbsp; <span data-text="crumb"></span></nav>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start">
+<div style="flex: 1 1 600px; min-width: 0">
+<div data-chips="eRoleChips" role="group" aria-label="I am" style="display: flex; flex-wrap: wrap; gap: 10px"></div>
+
+<div data-if="isParent">
+<div data-if="parentForm">
+<h1 class="e-title">Tell us about your child.</h1>
+<p class="e-intro">There’s no catalogue to scroll through. Tell us about your child and we’ll hand-pick the tutor from our team best suited to them.</p>
+<form aria-label="Parent enquiry" class="e-form">
+<p class="e-section">About your child</p>
+<div class="e-grid">
+<label class="e-label">Child’s first name<input class="field" type="text" data-input="fields.child"></label>
+<label class="e-label">School<input class="field" type="text" data-input="fields.school"></label>
+</div>
+<p class="e-label">Year group</p>
+<div data-chips="eYearChips" role="group" aria-label="Year group" class="chip-row"></div>
+<p class="e-label">Qualification</p>
+<div data-chips="eLevelChips" role="group" aria-label="Qualification" class="chip-row"></div>
+<p class="e-label"><span>Subjects <span style="color: #6A5A5E">(choose any)</span></span></p>
+<div data-chips="eSubjectChips" role="group" aria-label="Subjects" class="chip-row"></div>
+<label class="e-label" style="margin-top: 8px"><span>What would you like help with? <span style="color: #6A5A5E">(optional)</span></span><textarea class="field" rows="4" style="resize: vertical" data-input="fields.help"></textarea></label>
+<p class="e-section">About you</p>
+<div class="e-grid">
+<label class="e-label">Your name<input class="field" type="text" autocomplete="name" data-input="fields.parent"></label>
+<label class="e-label">Email<input class="field" type="email" autocomplete="email" data-input="fields.email"></label>
+<label class="e-label"><span>Phone <span style="color: #6A5A5E">(optional)</span></span><input class="field" type="tel" autocomplete="tel" data-input="fields.phone"></label>
+</div>
+<p class="e-label">How should we get in touch?</p>
+<div data-chips="eContactChips" role="group" aria-label="Contact preference" class="chip-row"></div>
+<div data-if="errShow"><p role="alert" style="margin: 0; color: #A3283A"><span data-text="err"></span></p></div>
+<div><button type="button" class="submit-btn" data-click="submitParent">Send enquiry</button></div>
+</form>
+</div>
+<div data-if="parentSent">
+<div class="e-done">
+<h1 class="e-title">Thank you<span data-text="thanksName"></span>.</h1>
+<p class="e-intro">We’ll be in touch within [one working day] to talk about <span data-text="childRef"></span> and the tutor from our team we think will suit them best.</p>
+<a href="#top" data-click="nav.home" class="ul" style="font-size: 16px">Back to the home page</a>
+</div>
+</div>
+</div>
+
+<div data-if="isTutorRole">
+<div data-if="tutorForm">
+<h1 class="e-title">Register as a tutor.</h1>
+<p class="e-intro">Most of our tutors went to independent schools themselves. If you did well at GCSE, A Level or IB and want to help students in the position you were once in, we’d like to hear from you.</p>
+<form aria-label="Tutor registration" class="e-form">
+<div class="e-grid">
+<label class="e-label">Your name<input class="field" type="text" autocomplete="name" data-input="fields.tname"></label>
+<label class="e-label">Email<input class="field" type="email" autocomplete="email" data-input="fields.temail"></label>
+<label class="e-label">School you attended<input class="field" type="text" data-input="fields.tschool"></label>
+<label class="e-label">University and course<input class="field" type="text" data-input="fields.tuni"></label>
+</div>
+<p class="e-label">Qualifications you could teach</p>
+<div data-chips="tLevelChips" role="group" aria-label="Qualifications you could teach" class="chip-row"></div>
+<p class="e-label">Subjects</p>
+<div data-chips="tSubjectChips" role="group" aria-label="Subjects you could teach" class="chip-row"></div>
+<label class="e-label" style="margin-top: 8px"><span>Anything else we should know? <span style="color: #6A5A5E">(optional)</span></span><textarea class="field" rows="4" style="resize: vertical" data-input="fields.tmore"></textarea></label>
+<div data-if="errShow"><p role="alert" style="margin: 0; color: #A3283A"><span data-text="err"></span></p></div>
+<div><button type="button" class="submit-btn" data-click="submitTutor">Send application</button></div>
+</form>
+</div>
+<div data-if="tutorSent">
+<div class="e-done">
+<h1 class="e-title">Thank you<span data-text="thanksTutor"></span>.</h1>
+<p class="e-intro">We’ll read your application and be in touch within [one week] to arrange an online interview.</p>
+<a href="#top" data-click="nav.home" class="ul" style="font-size: 16px">Back to the home page</a>
+</div>
+</div>
+</div>
+</div>
+
+<aside aria-label="What happens next" style="flex: 1 1 320px; min-width: 0; border-top: 1px solid rgba(28,17,20,0.3); padding-top: 28px">
+<p style="margin: 0; font-family: 'Marcellus', serif; font-size: 26px">What happens next</p>
+<div data-if="isParent">
+<ol class="e-steps">
+<li><span class="e-num">1</span><span><strong>We call you.</strong> A consultant gets in touch within [one working day] to learn about your child, their school and their targets.</span></li>
+<li><span class="e-num">2</span><span><strong>We hand-pick the tutor.</strong> We choose the tutor from our team best suited to your child: their subjects, their syllabus and their personality.</span></li>
+<li><span class="e-num">3</span><span><strong>Lessons begin online.</strong> A note after every lesson, and a progress report every [half term] by email, or in a meeting if you’d prefer.</span></li>
+</ol>
+</div>
+<div data-if="isTutorRole">
+<ol class="e-steps">
+<li><span class="e-num">1</span><span><strong>We read your application.</strong> Your school, your results and the subjects you could teach.</span></li>
+<li><span class="e-num">2</span><span><strong>An online interview.</strong> A video call where we get to know you, how you like to teach and how you explain your subject.</span></li>
+<li><span class="e-num">3</span><span><strong>We match you.</strong> We introduce you to students you’re well placed to help.</span></li>
+</ol>
+</div>
+<p style="margin: 32px 0 0; font-size: 16px"><a href="#tutors-page" data-click="nav.ourTutors" class="ul">Meet some of our tutors</a></p>
+<p style="margin: 24px 0 0; font-size: 15px; line-height: 1.8; color: #6A5A5E">Prefer to talk?<br>[PHONE NUMBER] · [EMAIL ADDRESS]</p>
+</aside>
+</div>
+</main></div>
+</div>
+
+<footer style="background: #26080E; border-top: 1px solid rgba(230,195,182,0.35); margin-top: 0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px 48px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 20px; font-size: 14px; color: #C9A39A">
+<span style="font-family: 'Marcellus', serif; font-size: 18px; letter-spacing: 0.16em; text-transform: uppercase; color: #F2EEE6">Torch Tutoring</span>
+<span><a href="#what-we-cover" data-click="nav.cover" class="top-link">Online tuition</a> · <a href="#enquire-page" data-click="nav.gcse" class="top-link">GCSE</a> · <a href="#enquire-page" data-click="nav.alevel" class="top-link">A Level</a> · <a href="#enquire-page" data-click="nav.ib" class="top-link">IB Diploma</a></span>
+<span>© 2026 Torch Tutoring</span>
+</div>
+</footer>
+</div>
+<script>
+// Site logic (star charts, menu bar, enquiry form). Shared with the canvas design.
+class Site {
+  constructor() {
+    this.props = {};
+    this.cv = null; this.mouse = null; this.raf = 0; this.t0 = null; this.amb = [];
+    this.setCanvas = (el) => { this.cv = el; };
+    this.cv2 = null; this.tStars = [];
+    this.setCanvas2 = (el) => { this.cv2 = el; };
+    this.onMove = (e) => { if (!this.cv) return; const r = this.cv.getBoundingClientRect(); this.mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    this.onLeave = () => { this.mouse = null; };
+    this.tick = this.tick.bind(this);
+    this.state = { view: 'home', head: false, ready: false, open: null, qLevel: 'A Level', qSubject: 'Maths',
+      fLevel: null, fSubject: null, eRole: 'parent', eLevel: null, eSubjects: [], eYear: null, eContact: 'Email', tLevels: [], tSubjects: [], sent: false, err: '' };
+    this.vals = {};
+    this.lastP = null;
+    this.toTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
+    // Every route into the service opens the enquiry form, pre-filled where we can
+    this.closeMenus = () => {
+      document.querySelectorAll('.dd').forEach(d => d.classList.add('dd-off'));
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    };
+    this.filterTo = (subject, level) => { this.closeMenus(); this.setState({ view: 'enquire', eRole: 'parent', eLevel: level || this.state.eLevel, eSubjects: subject ? [subject] : this.state.eSubjects, sent: false, err: '', ready: true, head: true, open: null }, this.toTop); };
+    // Our tutors page, filtered (used by the Subjects menu and the qualification tiles)
+    this.showTutors = (subject, level) => { this.closeMenus(); this.setState({ view: 'tutors', fLevel: level || null, fSubject: subject || null, ready: true, head: true, open: null }, this.toTop); };
+    this.startTutor = () => { this.closeMenus(); this.setState({ view: 'enquire', eRole: 'tutor', sent: false, err: '', ready: true, head: true, open: null }, this.toTop); };
+    this.fields = {};
+    ['child', 'school', 'help', 'parent', 'email', 'phone', 'tname', 'temail', 'tschool', 'tuni', 'tmore'].forEach(k => { this.fields[k] = (e) => { this.vals[k] = e.target.value; if (this.state.err) this.setState({ err: '' }); }; });
+    const okEmail = (v) => /.+@.+\..+/.test(v || '');
+    this.submitParent = () => {
+      const v = this.vals;
+      if (!(v.parent || '').trim() || !okEmail(v.email)) { this.setState({ err: 'Please add your name and a valid email so we can reply.' }); return; }
+      this.setState({ sent: true, err: '' }, this.toTop);
+    };
+    this.submitTutor = () => {
+      const v = this.vals;
+      if (!(v.tname || '').trim() || !okEmail(v.temail)) { this.setState({ err: 'Please add your name and a valid email so we can reply.' }); return; }
+      this.setState({ sent: true, err: '' }, this.toTop);
+    };
+    // Menu bar: appears after a moment, hides while scrolling down, returns when scrolling up or pointing near the top
+    this.lastY = 0;
+    this.setHead = (show) => { if (this.state.ready && show !== this.state.head) this.setState({ head: show }); };
+    this.onWinScroll = () => {
+      const y = window.scrollY;
+      if (!this.state.ready) { if (y > 40) this.setState({ ready: true, head: true }); return; }
+      if (y < 10) this.setHead(true);
+    };
+    // direction comes from the user's own gesture, so slide-snapping doesn't flip the bar
+    this.onWheel = (e) => { this.stopGlide(); if (e.deltaY < -2) this.setHead(true); else if (e.deltaY > 2 && window.scrollY > 140) this.setHead(false); };
+    this.onTouchStart = (e) => { this.stopGlide(); this.touchY = e.touches[0].clientY; };
+    this.onTouchMove = (e) => { const dy = e.touches[0].clientY - this.touchY; if (dy > 8) this.setHead(true); else if (dy < -8 && window.scrollY > 140) this.setHead(false); };
+    this.onKey = (e) => { if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home') this.setHead(true); else if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && window.scrollY > 140) this.setHead(false); };
+    // Gentle slide snapping: when scrolling stops close to the next slide (in the direction of travel), glide onto it
+    this.lastSY = 0; this.snapDir = 0; this.snapping = false;
+    this.onSnapScroll = () => {
+      const y = window.scrollY;
+      if (y !== this.lastSY) this.snapDir = y > this.lastSY ? 1 : -1;
+      this.lastSY = y; clearTimeout(this.snapTimer);
+      if (!this.snapping) this.snapTimer = setTimeout(this.doSnap, 180);
+    };
+    this.doSnap = () => {
+      if (this.state.view !== 'home') return;
+      const vh = window.innerHeight, y = window.scrollY, reach = vh * 0.35;
+      const pts = Array.prototype.slice.call(document.querySelectorAll('section, .snap'))
+        .filter(el => el.id !== 'founders' && !el.classList.contains('no-snap') && el.offsetParent !== null)
+        .map(el => Math.round(el.getBoundingClientRect().top + y));
+      let best = null;
+      for (const p of pts) {
+        const d = p - y;
+        if (Math.abs(d) < 3) return;
+        if (this.snapDir > 0 && d > 0 && d < reach && (best === null || p < best)) best = p;
+        if (this.snapDir < 0 && d < 0 && -d < reach && (best === null || p > best)) best = p;
+      }
+      if (best === null) return;
+      const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (calm) { window.scrollTo({ top: best, behavior: 'instant' }); return; }
+      this.glideTo(best);
+    };
+    // slow, eased glide (gentle start and finish); any new wheel or touch hands control straight back
+    this.glideTo = (target) => {
+      const start = window.scrollY, dist = target - start;
+      const dur = Math.min(1500, 900 + Math.abs(dist) * 1.2);
+      const ease = (k) => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      let t0 = null; this.snapping = true;
+      const step = (now) => {
+        if (!this.snapping) return;
+        if (t0 === null) t0 = now;
+        const k = Math.min(1, (now - t0) / dur);
+        window.scrollTo({ top: start + dist * ease(k), behavior: 'instant' });
+        if (k < 1) this.glideRaf = requestAnimationFrame(step);
+        else { this.snapping = false; this.lastSY = window.scrollY; }
+      };
+      this.glideRaf = requestAnimationFrame(step);
+    };
+    // Each down arrow glides to the next arrow, landing it in exactly the same spot on screen
+    this.nextSlide = (e) => {
+      if (e) e.preventDefault();
+      const from = e && e.target && e.target.closest ? e.target.closest('.next-arrow, .title-scroll') : null;
+      const arrows = Array.prototype.slice.call(document.querySelectorAll('.title-scroll, .next-arrow')).filter(a => a.offsetParent !== null)
+        .sort((p, q) => p.getBoundingClientRect().top - q.getBoundingClientRect().top);
+      const i = arrows.indexOf(from);
+      const y = window.scrollY;
+      if (from && i >= 0 && i < arrows.length - 1) {
+        const here = from.getBoundingClientRect().top;
+        const there = arrows[i + 1].getBoundingClientRect().top + y;
+        this.glideTo(Math.max(0, Math.round(there - here)));
+        return;
+      }
+      const en = document.getElementById('enquire');
+      if (en) this.glideTo(Math.round(en.getBoundingClientRect().top + y));
+    };
+    this.placeRibbon = () => {
+      const sec = document.querySelector('.title-page'); if (!sec) return;
+      const mq = sec.querySelector('.mq'), h1 = sec.querySelector('h1'); if (!mq || !h1) return;
+      let t = 0, el = h1; while (el && el !== sec) { t += el.offsetTop; el = el.offsetParent; }
+      const bar = document.querySelector('.site-head'), hh = bar ? bar.offsetHeight : 76;
+      mq.style.top = Math.round(hh + (t - hh) / 2 - mq.offsetHeight / 2) + 'px';
+    };
+    this.stopGlide = () => { if (this.snapping) { this.snapping = false; cancelAnimationFrame(this.glideRaf); this.lastSY = window.scrollY; } };
+    this.onWinMouse = (e) => { if (!(e.target.closest && e.target.closest('.dd'))) document.querySelectorAll('.dd-off').forEach(d => d.classList.remove('dd-off')); if (e.clientY < 90 && this.state.ready && !this.state.head) this.setState({ head: true }); };
+    this.goHome = (id) => {
+      const go = () => { if (!id) { this.toTop(); return; } const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      if (this.state.view === 'home') go(); else this.setState({ view: 'home' }, () => setTimeout(go, 30));
+    };
+    const navTo = (id) => (e) => { if (e) e.preventDefault(); this.goHome(id); };
+    this.nav = { home: navTo(null), hero: navTo('top'), founders: navTo('founders'), cover: navTo('what-we-cover'), parents: navTo('parents'), forTutors: navTo('tutors'), enquire: (e) => { if (e) e.preventDefault(); this.filterTo(null, null); },
+      tutors: (e) => { if (e) e.preventDefault(); this.filterTo(null, null); },
+      registerTutor: (e) => { if (e) e.preventDefault(); this.startTutor(); },
+      tutorsGcse: (e) => { if (e) e.preventDefault(); this.closeMenus(); this.setState({ view: 'tutors', fLevel: 'GCSE', fSubject: null, ready: true, head: true }, this.toTop); },
+      tutorsAlevel: (e) => { if (e) e.preventDefault(); this.closeMenus(); this.setState({ view: 'tutors', fLevel: 'A Level', fSubject: null, ready: true, head: true }, this.toTop); },
+      tutorsIb: (e) => { if (e) e.preventDefault(); this.closeMenus(); this.setState({ view: 'tutors', fLevel: 'IB', fSubject: null, ready: true, head: true }, this.toTop); },
+      ourTutors: (e) => { if (e) e.preventDefault(); this.closeMenus(); this.setState({ view: 'tutors', ready: true, head: true, open: null }, this.toTop); },
+      gcse: (e) => { if (e) e.preventDefault(); this.filterTo(null, 'GCSE'); },
+      alevel: (e) => { if (e) e.preventDefault(); this.filterTo(null, 'A Level'); },
+      ib: (e) => { if (e) e.preventDefault(); this.filterTo(null, 'IB'); } };
+    this.levelToggle = () => this.setState({ open: this.state.open === 'level' ? null : 'level' });
+    this.subjectToggle = () => this.setState({ open: this.state.open === 'subject' ? null : 'subject' });
+    this.docClick = (e) => { if (this.state.open && !(e.target.closest && e.target.closest('.pick'))) this.setState({ open: null }); };
+    this.searchTutors = () => this.filterTo(this.state.qSubject, this.state.qLevel);
+    this.hit = () => {
+      if (!this.mouse || !this.lastP) return null;
+      let best = null, bd = 24;
+      this.subs.forEach(s => { const p = this.lastP[s.id], d = Math.hypot(p.x - this.mouse.x, p.y - this.mouse.y); if (d < bd) { bd = d; best = { subject: s.subj, level: s.lvl }; } });
+      if (best) return best;
+      this.hubs.forEach(h => { const p = this.lastP[h.id], d = Math.hypot(p.x - this.mouse.x, p.y - this.mouse.y); if (d < 30) best = { subject: null, level: h.lvl }; });
+      return best;
+    };
+    this.onChartClick = (e) => { this.onMove(e); const h = this.hit(); if (h) this.filterTo(h.subject, h.level); };
+    // Tutor profiles for the "Our tutors" page: replace the placeholders with your real tutors
+    this.tutorData = [
+      { name: '[Tutor name]', bg: '[Former school] · [University, degree]', bio: '[One or two lines about this tutor and how they teach.]', subjects: ['Maths', 'Further Maths'], levels: ['GCSE', 'A Level', 'IB'] },
+      { name: '[Tutor name]', bg: '[Former school] · [University, degree]', bio: '[One or two lines about this tutor and how they teach.]', subjects: ['Physics', 'Maths', 'IB coursework'], levels: ['GCSE', 'A Level', 'IB'] },
+      { name: '[Tutor name]', bg: '[Former school] · [University, degree]', bio: '[One or two lines about this tutor and how they teach.]', subjects: ['Chemistry', 'Biology'], levels: ['GCSE', 'A Level', 'IB'] },
+      { name: '[Tutor name]', bg: '[Former school] · [University, degree]', bio: '[One or two lines about this tutor and how they teach.]', subjects: ['English', 'English Literature'], levels: ['GCSE', 'A Level'] },
+      { name: '[Tutor name]', bg: '[Former school] · [University, degree]', bio: '[One or two lines about this tutor and how they teach.]', subjects: ['English Literature', 'IB coursework'], levels: ['IB'] },
+      { name: '[Tutor name]', bg: '[Former school] · [University, degree]', bio: '[One or two lines about this tutor and how they teach.]', subjects: ['Economics', 'History'], levels: ['GCSE', 'A Level', 'IB'] }
+    ];
+    this.navData = [
+      { level: 'GCSE', subjects: ['Maths', 'Further Maths', 'Physics', 'Chemistry', 'Biology', 'English', 'English Literature', 'History'] },
+      { level: 'A Level', subjects: ['Maths', 'Further Maths', 'Physics', 'Chemistry', 'Biology', 'English Literature', 'Economics', 'History'] },
+      { level: 'IB', subjects: ['Maths', 'Physics', 'Chemistry', 'Biology', 'English Literature', 'Economics', 'History', 'IB coursework'] }
+    ];
+    this.subjectList = ['Maths', 'Further Maths', 'Physics', 'Chemistry', 'Biology', 'English', 'English Literature', 'Economics', 'History', 'IB coursework'];
+    // hubs and subject stars, positions as fractions of the chart
+    this.hubs = [
+      { id: 'G', label: 'GCSE', lvl: 'GCSE', x: 0.24, y: 0.27 },
+      { id: 'A', label: 'A Level', lvl: 'A Level', x: 0.74, y: 0.36 },
+      { id: 'I', label: 'IB Diploma', lvl: 'IB', x: 0.44, y: 0.77 }
+    ];
+    this.subs = [
+      { id: 'gm', subj: 'Maths', lvl: 'GCSE', hub: 'G', label: 'Maths', x: 0.10, y: 0.14 }, { id: 'gp', subj: 'Physics', lvl: 'GCSE', hub: 'G', label: 'Physics', x: 0.33, y: 0.11 },
+      { id: 'gc', subj: 'Chemistry', lvl: 'GCSE', hub: 'G', label: 'Chemistry', x: 0.16, y: 0.40 }, { id: 'ge', subj: 'English', lvl: 'GCSE', hub: 'G', label: 'English', x: 0.36, y: 0.42 },
+      { id: 'af', subj: 'Further Maths', lvl: 'A Level', hub: 'A', label: 'Further Maths', x: 0.62, y: 0.17 }, { id: 'ap', subj: 'Physics', lvl: 'A Level', hub: 'A', label: 'Physics', x: 0.88, y: 0.21 },
+      { id: 'ac', subj: 'Chemistry', lvl: 'A Level', hub: 'A', label: 'Chemistry', x: 0.83, y: 0.50 }, { id: 'al', subj: 'English Literature', lvl: 'A Level', hub: 'A', label: 'English Lit.', x: 0.64, y: 0.54 },
+      { id: 'im', subj: 'Maths', lvl: 'IB', hub: 'I', label: 'Maths AA HL', x: 0.22, y: 0.66 }, { id: 'ip', subj: 'Physics', lvl: 'IB', hub: 'I', label: 'Physics HL', x: 0.70, y: 0.70 },
+      { id: 'ic', subj: 'Chemistry', lvl: 'IB', hub: 'I', label: 'Chemistry SL', x: 0.26, y: 0.90 }, { id: 'it', subj: 'IB coursework', lvl: 'IB', hub: 'I', label: 'Coursework: IA, EE, TOK', x: 0.62, y: 0.92 }
+    ];
+    this.cross = [['gm','af'],['gm','im'],['gp','ap'],['gp','ip'],['gc','ac'],['gc','ic'],['ge','al'],['ge','it']];
+  }
+  setState(patch, done) { Object.assign(this.state, patch); this.render(); if (done) done(); }
+  componentDidMount() {
+    this.raf = requestAnimationFrame(this.tick); document.addEventListener('click', this.docClick);
+    this.placeRibbon(); setTimeout(this.placeRibbon, 300); if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.placeRibbon);
+    window.addEventListener('resize', this.placeRibbon);
+    this.headTimer = setTimeout(() => { if (!this.state.ready) this.setState({ ready: true, head: true }); }, 2000);
+    window.addEventListener('scroll', this.onWinScroll, { passive: true });
+    window.addEventListener('scroll', this.onSnapScroll, { passive: true });
+    window.addEventListener('mousemove', this.onWinMouse, { passive: true });
+    window.addEventListener('wheel', this.onWheel, { passive: true });
+    window.addEventListener('touchstart', this.onTouchStart, { passive: true });
+    window.addEventListener('touchmove', this.onTouchMove, { passive: true });
+    window.addEventListener('keyup', this.onKey);
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf); document.removeEventListener('click', this.docClick); window.removeEventListener('resize', this.placeRibbon); clearTimeout(this.headTimer);
+    window.removeEventListener('scroll', this.onWinScroll); window.removeEventListener('scroll', this.onSnapScroll); clearTimeout(this.snapTimer); window.removeEventListener('mousemove', this.onWinMouse);
+    window.removeEventListener('wheel', this.onWheel); window.removeEventListener('touchstart', this.onTouchStart);
+    window.removeEventListener('touchmove', this.onTouchMove); window.removeEventListener('keyup', this.onKey);
+  }
+  pos(n, w, h, t) {
+    const ph = (n.x * 13 + n.y * 7);
+    return { x: n.x * w + Math.sin(t / 2600 + ph) * 3, y: n.y * h + Math.cos(t / 3100 + ph) * 3 };
+  }
+  near(p) { if (!this.mouse) return 0; const d = Math.hypot(p.x - this.mouse.x, p.y - this.mouse.y); return Math.max(0, 1 - d / 140); }
+  drawTitle(t) {
+    const cv = this.cv2; if (!cv) return;
+    const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    const n = Math.round(w * h / 9000), S = this.tStars;
+    const mk = (born) => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.08, vy: -0.03 - Math.random() * 0.08, r: Math.random() * 1.1 + 0.3, b: born, l: 8000 + Math.random() * 12000, p: Math.random() * 6 });
+    while (S.length < n) S.push(mk(t - Math.random() * 9000));
+    if (S.length > n) S.length = n;
+    for (let i = 0; i < S.length; i++) {
+      const s = S[i], age = t - s.b;
+      if (age > s.l) { S[i] = mk(t); continue; }
+      s.x += s.vx; s.y += s.vy; if (s.y < -10) s.y = h + 10;
+      s.a = Math.min(1, age / 900, (s.l - age) / 1500);
+    }
+    ctx.lineWidth = 0.6;
+    for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
+      const a = S[i], c = S[j], d = Math.hypot(a.x - c.x, a.y - c.y);
+      if (d < 110) { ctx.strokeStyle = 'rgba(230,195,182,' + (1 - d / 110) * 0.18 * Math.min(a.a, c.a) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke(); }
+    }
+    for (const s of S) {
+      const age = t - s.b, pop = age < 900 ? 1 + Math.sin(age / 900 * Math.PI) * 1.8 : 1;
+      ctx.fillStyle = 'rgba(247,238,230,' + s.a * (0.55 + Math.sin(t / 650 + s.p) * 0.3) + ')';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r * pop, 0, 6.283); ctx.fill();
+    }
+  }
+  tick(t) {
+    this.raf = requestAnimationFrame(this.tick);
+    this.drawTitle(t);
+    const cv = this.cv; if (!cv) return;
+    if (this.t0 === null) this.t0 = t;
+    const e = t - this.t0;
+    const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    // ambient stars: pop in, twinkle, fade
+    const n = this.props.ambientStars ?? 60, a = this.amb;
+    while (a.length < n) a.push({ x: Math.random(), y: Math.random(), r: Math.random() * 0.9 + 0.3, b: t - Math.random() * 8000, l: 7000 + Math.random() * 9000, p: Math.random() * 6 });
+    if (a.length > n) a.length = n;
+    for (let i = 0; i < a.length; i++) {
+      const s = a[i], age = t - s.b;
+      if (age > s.l) { a[i] = { x: Math.random(), y: Math.random(), r: Math.random() * 0.9 + 0.3, b: t, l: 7000 + Math.random() * 9000, p: Math.random() * 6 }; continue; }
+      const al = Math.min(1, age / 700, (s.l - age) / 1200) * (0.45 + Math.sin(t / 600 + s.p) * 0.25);
+      const pop = age < 700 ? 1 + Math.sin(age / 700 * Math.PI) * 2 : 1;
+      ctx.fillStyle = 'rgba(242,224,216,' + al + ')';
+      ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r * pop, 0, 6.283); ctx.fill();
+    }
+    const P = {}; this.lastP = P;
+    this.hubs.forEach(n2 => { P[n2.id] = this.pos(n2, w, h, t); });
+    this.subs.forEach(n2 => { P[n2.id] = this.pos(n2, w, h, t); });
+    // reveal: each star pops in on a stagger, then its line draws
+    const line = (p1, p2, prog, al) => {
+      if (prog <= 0) return;
+      ctx.strokeStyle = 'rgba(230,195,182,' + al + ')';
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p1.x + (p2.x - p1.x) * prog, p1.y + (p2.y - p1.y) * prog); ctx.stroke();
+    };
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    ctx.lineWidth = 0.8;
+    this.subs.forEach((s, i) => { const pr = clamp((e - 300 - i * 140) / 700); line(P[s.hub], P[s.id], pr, 0.35 + this.near(P[s.id]) * 0.5); });
+    ctx.setLineDash([2, 5]);
+    this.cross.forEach((c, i) => {
+      const pr = clamp((e - 2200 - i * 220) / 1100);
+      const p1 = P[c[0]], p2 = P[c[1]];
+      line(p1, p2, pr, 0.22 + Math.max(this.near(p1), this.near(p2)) * 0.6);
+      if (pr >= 1) {
+        const k = ((t / 3200) + i * 0.13) % 1;
+        ctx.fillStyle = 'rgba(242,238,230,' + Math.sin(k * Math.PI) * 0.9 + ')';
+        ctx.beginPath(); ctx.arc(p1.x + (p2.x - p1.x) * k, p1.y + (p2.y - p1.y) * k, 1.6, 0, 6.283); ctx.fill();
+      }
+    });
+    ctx.setLineDash([]);
+    const star = (p, r, age, hi) => {
+      if (age <= 0) return 0;
+      const pop = age < 600 ? 1 + Math.sin(age / 600 * Math.PI) * 1.8 : 1, al = clamp(age / 400);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 7);
+      g.addColorStop(0, 'rgba(242,238,230,' + (0.25 + hi * 0.4) * al + ')'); g.addColorStop(1, 'rgba(242,238,230,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r * 7, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(250,248,242,' + al + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, r * pop * (1 + hi * 0.5), 0, 6.283); ctx.fill();
+      return al;
+    };
+    ctx.textBaseline = 'middle';
+    if (this.mouse) cv.style.cursor = this.hit() ? 'pointer' : 'default';
+    const st = this.state || {};
+    this.subs.forEach((s, i) => {
+      const p = P[s.id], hi = this.near(p);
+      if (st.eLevel === s.lvl && (st.eSubjects || []).indexOf(s.subj) >= 0) { ctx.strokeStyle = 'rgba(242,238,230,0.9)'; ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, 6.283); ctx.stroke(); }
+      const al = star(p, 1.8, e - 300 - i * 140 - 500, hi);
+      ctx.font = '400 12px "Hanken Grotesk", sans-serif';
+      ctx.fillStyle = 'rgba(234,221,214,' + al * (0.6 + hi * 0.4) + ')';
+      const left = s.x > 0.5; ctx.textAlign = left ? 'left' : 'right';
+      ctx.fillText(s.label, p.x + (left ? 10 : -10), p.y);
+    });
+    this.hubs.forEach((hb, i) => {
+      const p = P[hb.id], hi = this.near(p);
+      ctx.strokeStyle = 'rgba(230,195,182,' + clamp(e / 800) * 0.5 + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 9 + hi * 3, 0, 6.283); ctx.stroke();
+      const al = star(p, 3, e - i * 200, hi);
+      ctx.font = '400 22px "Marcellus", serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(242,238,230,' + al + ')';
+      ctx.fillText(hb.label, p.x, p.y + 30);
+    });
+  }
+  renderVals() {
+    const S = this.state, v = this.vals;
+    const chip = (label, on, pick) => ({ label: label, on: on ? 'true' : 'false', pick: pick,
+      bg: on ? '#4A1420' : 'transparent', fg: on ? '#F2EEE6' : '#1C1114', bd: on ? '#4A1420' : 'rgba(28,17,20,0.25)' });
+    const toggle = (arr, x) => arr.indexOf(x) >= 0 ? arr.filter(y => y !== x) : arr.concat([x]);
+    const levelSubjects = (lvl) => { const c = this.navData.find(d => d.level === lvl); return c ? c.subjects : this.subjectList; };
+    const eRoleChips = [chip('I’m a parent', S.eRole === 'parent', () => this.setState({ eRole: 'parent', sent: false, err: '' })),
+      chip('I’m a tutor', S.eRole === 'tutor', () => this.setState({ eRole: 'tutor', sent: false, err: '' }))];
+    const eYearChips = ['Year 9', 'Year 10', 'Year 11', 'Year 12', 'Year 13'].map(y => chip(y, S.eYear === y, () => this.setState({ eYear: y })));
+    const eLevelChips = ['GCSE', 'A Level', 'IB'].map(l => chip(l, S.eLevel === l, () => {
+      const keep = S.eSubjects.filter(x => levelSubjects(l).indexOf(x) >= 0); this.setState({ eLevel: l, eSubjects: keep }); }));
+    const eSubjectChips = levelSubjects(S.eLevel).map(x => chip(x, S.eSubjects.indexOf(x) >= 0, () => this.setState({ eSubjects: toggle(this.state.eSubjects, x) })));
+    const eContactChips = ['Email', 'Phone call'].map(c => chip(c, S.eContact === c, () => this.setState({ eContact: c })));
+    const tLevelChips = ['GCSE', 'A Level', 'IB'].map(l => chip(l, S.tLevels.indexOf(l) >= 0, () => this.setState({ tLevels: toggle(this.state.tLevels, l) })));
+    const tSubjectChips = this.subjectList.map(x => chip(x, S.tSubjects.indexOf(x) >= 0, () => this.setState({ tSubjects: toggle(this.state.tSubjects, x) })));
+    const first = (n) => (n || '').trim().split(/\s+/)[0];
+    const navCols = this.navData.map(c => ({ level: c.level, items: c.subjects.map(x => ({ label: x, pick: (e) => { if (e && e.currentTarget) e.currentTarget.blur(); this.showTutors(x, c.level); } })) }));
+    const opt = (label, on, pick) => ({ label: label, on: on ? 'true' : 'false', pick: pick, bg: on ? '#4A1420' : 'transparent', fg: on ? '#E6C3B6' : '#F2EEE6' });
+    const levelOpts = ['GCSE', 'A Level', 'IB'].map(l => opt(l, S.qLevel === l, () => this.setState({ qLevel: l, open: null })));
+    const subjectOpts = this.subjectList.filter(x => x !== 'IB coursework').map(x => opt(x, S.qSubject === x, () => this.setState({ qSubject: x, open: null })));
+    const isParent = S.eRole === 'parent';
+    const fLevelChips = [chip('All qualifications', !S.fLevel, () => this.setState({ fLevel: null }))].concat(['GCSE', 'A Level', 'IB'].map(l => chip(l, S.fLevel === l, () => this.setState({ fLevel: l }))));
+    const fSubjectChips = [chip('All subjects', !S.fSubject, () => this.setState({ fSubject: null }))].concat(this.subjectList.map(x => chip(x, S.fSubject === x, () => this.setState({ fSubject: x }))));
+    const tutorCards = this.tutorData.filter(t => (!S.fLevel || t.levels.indexOf(S.fLevel) >= 0) && (!S.fSubject || t.subjects.indexOf(S.fSubject) >= 0))
+      .map(t => ({ name: t.name, bg: t.bg, bio: t.bio, subjectsText: t.subjects.join(' · '), levelsText: t.levels.join(' / ') }));
+    return { headY: S.head ? '0' : '-100%', headOp: S.head ? '1' : '0', setCanvas2: this.setCanvas2, nextSlide: this.nextSlide, navCols: navCols, levelOpts: levelOpts, subjectOpts: subjectOpts, levelShow: S.open === 'level', subjectShow: S.open === 'subject',
+      levelOpen: S.open === 'level' ? 'true' : 'false', subjectOpen: S.open === 'subject' ? 'true' : 'false', levelToggle: this.levelToggle, subjectToggle: this.subjectToggle, nav: this.nav,
+      isHome: S.view === 'home', isEnquire: S.view === 'enquire', isTutorsPage: S.view === 'tutors', fLevelChips: fLevelChips, fSubjectChips: fSubjectChips, tutorCards: tutorCards, noTutors: tutorCards.length === 0, tutorsCount: tutorCards.length + (tutorCards.length === 1 ? ' tutor' : ' tutors'), setCanvas: this.setCanvas, onMove: this.onMove, onLeave: this.onLeave, onChartClick: this.onChartClick,
+      qLevel: S.qLevel, qSubject: S.qSubject, searchTutors: this.searchTutors,
+      crumb: isParent ? 'Enquire' : 'Register as a tutor', isParent: isParent, isTutorRole: !isParent,
+      parentForm: isParent && !S.sent, parentSent: isParent && S.sent, tutorForm: !isParent && !S.sent, tutorSent: !isParent && S.sent,
+      eRoleChips: eRoleChips, eYearChips: eYearChips, eLevelChips: eLevelChips, eSubjectChips: eSubjectChips, eContactChips: eContactChips, tLevelChips: tLevelChips, tSubjectChips: tSubjectChips,
+      fields: this.fields, submitParent: this.submitParent, submitTutor: this.submitTutor, errShow: !!S.err, err: S.err,
+      thanksName: first(v.parent) ? ', ' + first(v.parent) : '', thanksTutor: first(v.tname) ? ', ' + first(v.tname) : '', childRef: (v.child || '').trim() || 'your child' };
+  }
+}
+const app = new Site();
+const $ = (id) => document.getElementById(id);
+const get = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+let V = null, lastView = 'home', popping = false;
+app.render = function () {
+  V = this.renderVals();
+  const hd = document.querySelector('.site-head'); hd.style.transform = 'translateY(' + V.headY + ')'; hd.style.opacity = V.headOp;
+  document.querySelectorAll('[data-if]').forEach((el) => { el.hidden = !get(V, el.dataset.if); });
+  document.querySelectorAll('[data-text]').forEach((el) => { el.textContent = get(V, el.dataset.text); });
+  document.querySelectorAll('[data-chips]').forEach((el) => {
+    el.innerHTML = (get(V, el.dataset.chips) || []).map((c, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${c.on}" style="background: ${c.bg}; color: ${c.fg}; border-color: ${c.bd}">${esc(c.label)}</button>`).join('');
+  });
+  document.querySelectorAll('[data-list]').forEach((el) => {
+    const tpl = el.querySelector('template').innerHTML;
+    el.querySelectorAll(':scope > :not(template)').forEach((n) => n.remove());
+    (get(V, el.dataset.list) || []).forEach((item) => {
+      el.insertAdjacentHTML('beforeend', tpl.replace(/\{\{\w+\.([\w.]+)\}\}/g, (_, p) => esc(get(item, p))));
+    });
+  });
+  [['level', V.levelShow, V.levelOpts, this.state.qLevel], ['subject', V.subjectShow, V.subjectOpts, this.state.qSubject]].forEach(([k, show, opts, val]) => {
+    const root = $('pick-' + k), list = root.querySelector('.pick-list');
+    root.querySelector('.pick-val').textContent = val;
+    root.querySelector('.pick-btn').setAttribute('aria-expanded', show ? 'true' : 'false');
+    list.hidden = !show;
+    list.innerHTML = opts.map((o, i) => `<button type="button" role="option" aria-selected="${o.on}" class="pick-opt" data-i="${i}" style="background: ${o.bg}; color: ${o.fg}">${esc(o.label)}</button>`).join('');
+  });
+  const nc = $('nav-cols');
+  if (!nc.dataset.done) {
+    nc.dataset.done = '1';
+    nc.innerHTML = V.navCols.map((c, ci) => `<div style="min-width: 150px"><p style="margin: 0 0 10px; font-family: 'Marcellus', serif; font-size: 20px; border-bottom: 1px solid rgba(74,20,32,0.25); padding-bottom: 8px">${esc(c.level)}</p>` +
+      c.items.map((it, ii) => `<button type="button" class="dd-item" data-c="${ci}" data-i="${ii}">${esc(it.label)}</button>`).join('') + '</div>').join('');
+  }
+  // the enquiry page gets its own history entry, so the back button returns home
+  const view = this.state.view;
+  if (view !== lastView) { if (!popping) history.pushState({ view: view }, '', view === 'enquire' ? '#enquire-page' : location.pathname + location.search); lastView = view; }
+};
+document.addEventListener('click', (e) => {
+  const chip = e.target.closest('[data-chips] .chip');
+  if (chip) { get(V, chip.parentElement.dataset.chips)[+chip.dataset.i].pick(e); return; }
+  const nav = e.target.closest('#nav-cols .dd-item');
+  if (nav) { nav.blur(); V.navCols[+nav.dataset.c].items[+nav.dataset.i].pick(); return; }
+  const opt = e.target.closest('.pick-opt');
+  if (opt) { const k = opt.closest('.pick').id.slice(5); V[k + 'Opts'][+opt.dataset.i].pick(); return; }
+  const pb = e.target.closest('.pick-btn');
+  if (pb) { app[pb.closest('.pick').id.slice(5) + 'Toggle'](); return; }
+  const act = e.target.closest('[data-click]');
+  if (act) { const fn = get(V, act.dataset.click); if (fn) fn(e); }
+});
+document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (el) { const fn = get(V, el.dataset.input); if (fn) fn(e); } });
+window.addEventListener('popstate', (e) => { popping = true; app.setState({ view: (e.state && e.state.view) || 'home' }, app.toTop); popping = false; });
+history.replaceState({ view: 'home' }, '');
+app.setCanvas($('chart'));
+app.setCanvas2($('title-stars'));
+const wrap = $('chart-wrap');
+wrap.style.backgroundImage = 'none'; // live animation replaces the still image
+wrap.addEventListener('mousemove', app.onMove);
+wrap.addEventListener('mouseleave', app.onLeave);
+wrap.addEventListener('click', app.onChartClick);
+app.render();
+app.componentDidMount();
+</script>
+</body>
+</html>
