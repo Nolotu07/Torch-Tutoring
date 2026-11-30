@@ -807,9 +807,8 @@ class Site {
     const opt = (label, on, pick) => ({ label: label, on: on ? 'true' : 'false', pick: pick, bg: on ? '#4A1420' : 'transparent', fg: on ? '#E6C3B6' : '#F2EEE6' });
     const levelOpts = ['GCSE', 'A Level', 'IB'].map(l => opt(l, S.qLevel === l, () => this.setState({ qLevel: l, open: null })));
     const subjectOpts = this.subjectList.filter(x => x !== 'IB coursework').map(x => opt(x, S.qSubject === x, () => this.setState({ qSubject: x, open: null })));
-    const isParent = S.eRole === 'parent';
-    const fLevelChips = [chip('All qualifications', !S.fLevel, () => this.setState({ fLevel: null }))].concat(['GCSE', 'A Level', 'IB'].map(l => chip(l, S.fLevel === l, () => this.setState({ fLevel: l }))));
-    const fSubjectChips = [chip('All subjects', !S.fSubject, () => this.setState({ fSubject: null }))].concat(this.subjectList.map(x => chip(x, S.fSubject === x, () => this.setState({ fSubject: x }))));
+    const isParent = S.eRole === 'parent';    const fLevelChips = [chip('All qualifications', !S.fLevel, () => this.setState({ fLevel: null }))].concat(['GCSE', 'A Level', 'IB'].map(l => chip(l, S.fLevel === l, () => this.setState({ fLevel: l, fSubject: (S.fSubject && levelSubjects(l).indexOf(S.fSubject) < 0) ? null : S.fSubject }))));
+    const fSubjectChips = [chip('All subjects', !S.fSubject, () => this.setState({ fSubject: null }))].concat(this.subjectList.filter(x => !S.fLevel || levelSubjects(S.fLevel).indexOf(x) >= 0).map(x => chip(x, S.fSubject === x, () => this.setState({ fSubject: x }))));
     const tutorCards = this.tutorData.filter(t => (!S.fLevel || t.levels.indexOf(S.fLevel) >= 0) && (!S.fSubject || t.subjects.indexOf(S.fSubject) >= 0))
       .map(t => ({ name: t.name, bg: t.bg, bio: t.bio, subjectsText: t.subjects.join(' · '), levelsText: t.levels.join(' / ') }));
     return { headY: S.head ? '0' : '-100%', headOp: S.head ? '1' : '0', setCanvas2: this.setCanvas2, nextSlide: this.nextSlide, navCols: navCols, levelOpts: levelOpts, subjectOpts: subjectOpts, levelShow: S.open === 'level', subjectShow: S.open === 'subject',
